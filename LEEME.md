@@ -40,7 +40,7 @@ Cada vez que subas archivos nuevos al repositorio, Vercel actualiza la web solo.
 2. En GitHub, abre tu repositorio y toca **Add file** y luego **Upload files**.
 3. Arrastra todo el contenido de la carpeta nueva. GitHub reemplaza los archivos que tienen el mismo nombre.
 4. Toca **Commit changes**. Vercel actualiza la web solo en uno o dos minutos.
-5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 5".
+5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 6".
 
 ## 4. Conectar el dominio roo.com.pe (cuando lo compres en punto.pe)
 

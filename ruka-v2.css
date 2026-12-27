@@ -630,3 +630,30 @@ body.fab-hide #roo,body.fab-hide #roo.left{transform:none!important;opacity:1!im
 .v3pub .marquee .mq-in i{font-size:8px;opacity:.7}
 @media(max-width:600px){.v3pub .marquee{min-height:34px;font-size:12px!important}}
 .home-rw{font-size:12px!important}
+/* ===== Versión 6 ===== */
+/* teléfono de WhatsApp inclinado hacia la izquierda */
+#waFab svg,.wa-ico svg,.home-btns a.wa .hi svg{transform:scaleX(-1)}
+.wa-ico{display:inline-flex;align-items:center;justify-content:center}.wa-ico svg{width:20px;height:20px}
+.home-btns a.wa .hi svg{width:24px;height:24px}
+/* cuenta del cliente */
+.acct-box{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px;font-size:14px}
+.acct-box.carta .ab-hi b{font-weight:700}.acct-box .ab-st{color:var(--muted)}
+.acct-box.home{flex-direction:column;align-items:stretch;gap:8px;margin:10px 0 0}
+.acct-box.home .ab-hi,.acct-box.home .ab-st{color:#fff;text-align:center}
+.acct-box.home .link{color:#fff;text-decoration:underline;align-self:center}
+.home-login{min-height:40px;border:0;background:none;color:#fff;font:600 14px/1 Outfit,sans-serif;text-decoration:underline;cursor:pointer}
+/* tu pedido */
+.sent-box{display:grid;gap:10px;margin-bottom:14px}.sent-box h4{margin:4px 0 0;font:600 15px/1.2 Outfit,sans-serif}
+.sent-o{border:1px solid var(--line);border-radius:16px;padding:10px 12px;display:grid;gap:8px;background:var(--surface)}
+.sent-o header{display:flex;justify-content:space-between;align-items:center;gap:8px}.sent-o header small{color:var(--muted)}
+.og h5{margin:0 0 6px;display:flex;align-items:center;gap:8px;font:600 13.5px/1.2 Outfit,sans-serif}
+.oi{display:grid;grid-template-columns:40px minmax(0,1fr) auto;gap:8px;align-items:center;font-size:13.5px;margin-bottom:4px}
+.oi img{width:40px;height:40px;object-fit:cover;border-radius:10px}
+.sent-o .ot{display:flex;justify-content:space-between;border-top:1px dashed var(--line);padding-top:6px}
+.mini-map{position:relative;display:block;width:100%;max-width:340px;aspect-ratio:3/2;overflow:hidden;border-radius:16px;border:1px solid var(--line);padding:0;background:var(--surface2);cursor:zoom-in}
+.mini-map img{width:100%;height:100%;object-fit:cover;transform-origin:var(--x) var(--y);transform:scale(1.7);transition:transform .35s}
+.mini-map .mm-pin{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);min-width:28px;height:28px;border-radius:999px;background:#6e2a2a;color:#f4f1e7;display:grid;place-items:center;font:700 13px/1 Outfit,sans-serif;box-shadow:0 0 0 6px rgba(110,42,42,.25)}
+.mini-map small{position:absolute;left:8px;bottom:6px;background:rgba(20,26,22,.6);color:#fff;font-size:11px;border-radius:8px;padding:2px 7px}
+.mini-map.big{max-width:none;cursor:zoom-out}
+.mini-map.big img{transform:scale(1)}
+.mini-map.big .mm-pin{left:var(--x);top:var(--y)}

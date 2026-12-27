@@ -474,3 +474,60 @@ body.home main,body.home #app{padding:0;margin:0}
 .pub-sedes article{background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:12px 14px;display:grid;gap:6px}
 .pub-sedes b{font:600 17px/1.2 Outfit,sans-serif}.pub-sedes small{color:var(--muted)}
 .pub-sedes .row{display:flex;gap:6px;flex-wrap:wrap;margin-top:4px}
+
+/* ===== Correcciones de la revisión en iPhone (27 dic) ===== */
+/* 1 · idioma: un botón ES/EN, sin selector */
+#hdr .lang,#hdr select.lang{display:none!important}
+#langBtn{min-width:44px;font:700 13px/1 Outfit,sans-serif}
+.intro-langbtn{position:absolute;top:16px;right:16px;z-index:3;min-width:48px;height:40px;border-radius:999px;border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.16);color:inherit;font:700 14px/1 Outfit,sans-serif;cursor:pointer;backdrop-filter:blur(8px)}
+#introLang{display:none!important}
+/* 2 · arriba en el celular: sin enlaces apretados; el equipo no ve los enlaces del cliente */
+@media(max-width:760px){#hdr .pub-nav{display:none!important}#hdr .bar{flex-wrap:nowrap!important;height:56px!important;padding:0 6px 0 16px!important;border-radius:999px!important}#hdr .bar .logo{margin-right:auto}}
+body.in-staff #hdr .pub-nav{display:none!important}
+/* 4 · mesas: números más chicos */
+.map .spot>b{min-width:24px;height:24px;padding:0 6px;font-size:12px}
+@media(max-width:600px){.map .spot>b{min-width:20px;height:20px;padding:0 5px;font-size:11px}}
+/* 5 · etiquetas de zonas (Barra / Coffee bar) que no se salen */
+.map .spot.zone>b{min-width:0;height:auto;padding:2px 6px;font-size:10.5px;line-height:1.15;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+@media(max-width:600px){.map .spot.zone>b{font-size:9px;padding:1px 4px}}
+/* 8 · Roo: circulito que se mueve, se achica y siempre se cierra */
+#roo{right:12px;touch-action:none}
+#rooFab{width:50px!important;height:50px!important;padding:0!important;border-radius:50%!important;justify-content:center;touch-action:none}
+#rooFab b{display:none!important}
+#rooFab canvas{width:44px!important;height:44px!important}
+#rooMin{order:3;position:absolute;right:-4px;bottom:34px;width:22px;height:22px;border-radius:50%;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 14px/1 Outfit,sans-serif;cursor:pointer;display:grid;place-items:center;padding:0;box-shadow:0 2px 6px rgba(0,0,0,.25)}
+#roo.min{right:-22px}
+#roo.min #rooFab{width:40px!important;height:40px!important;opacity:.85}
+#roo.min #rooFab canvas{width:34px!important;height:34px!important}
+#roo.min #rooMin,#roo.min #rooPanel{display:none!important}
+#roo.on #rooMin{display:none}
+#rooPanel{max-height:min(60vh,480px)!important}
+#rooPanel header{position:sticky;top:-14px;background:var(--surface);z-index:2;padding-top:4px}
+#rooX{width:44px!important;height:44px!important;font-size:24px!important}
+@media(max-width:600px){
+ #roo.on{left:0;right:0;bottom:0!important;align-items:stretch}
+ #roo.on #rooFab{display:none}
+ #rooPanel{width:auto!important;margin:0 8px 8px;max-height:58vh!important;border-radius:22px}
+ #rooPanel header canvas{width:40px!important;height:50px!important}
+}
+/* 9 · portada: crea tu cuenta */
+.home-acc{margin-top:10px;width:100%;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;border:1px solid rgba(255,255,255,.45);border-radius:18px;background:rgba(255,255,255,.14);color:#fff;font:700 16px/1.2 Outfit,sans-serif;cursor:pointer;backdrop-filter:blur(8px);padding:8px 12px}
+.home-acc small{font:500 12px/1.2 'DM Sans',sans-serif;opacity:.85}
+/* clientes */
+.cli-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.tk.cli{gap:6px;padding:10px 12px}.tk.cli header{display:grid;gap:1px}.tk.cli header b{font-size:14.5px}.tk.cli header small{color:var(--muted);font-size:12px}
+.tk.cli dl{margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:4px}.tk.cli dt{font-size:11px;color:var(--muted)}.tk.cli dd{margin:0;font-weight:700;font-size:13.5px;white-space:nowrap}
+.tk.cli label{font-size:11.5px;display:grid;gap:3px}.tk.cli select{min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);font-size:13px}
+.rw-hint{display:block;color:var(--green);font-weight:600;font-size:12.5px;margin-top:4px}
+/* 10 · páginas separadas con botón para volver */
+.page-back{margin-top:6px}
+.back-l{display:inline-flex;align-items:center;gap:4px;min-height:36px;padding:0 14px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);text-decoration:none;font-weight:600;font-size:14px}
+#app[data-page]:not([data-page=""]) > section.s:first-of-type{padding-top:14px}
+/* 12 · franja de sellos más abajo, separada del menú */
+.v3pub .marquee{margin-top:12px}
+.v3pub{margin-top:18px}
+/* 13 · botones flotantes chicos en el celular y que no tapen */
+@media(max-width:600px){#waFab{height:48px;width:48px;padding:0;justify-content:center;border-radius:50%}#waFab span,#waFab b{display:none}}
+#waFab,#roo{transition:transform .3s,opacity .3s,bottom .3s}
+body.fab-hide #waFab,body.fab-hide #roo:not(.on){transform:translateX(140%);opacity:0;pointer-events:none}
+#app{padding-bottom:90px}

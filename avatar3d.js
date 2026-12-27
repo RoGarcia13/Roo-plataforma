@@ -85,7 +85,7 @@
   else if(sp==='capybara')blob(0,headY-.02,HR*1.08,HR*.86,skin);
   else if(sp==='cat'||sp==='bear')blob(0,headY,HR*1.04,HR*.96,skin);
   else blob(0,headY,HR,HR*1.13,skin);
-  if(sp==='dog'){for(const k of [-1,1]){const e=P(k*1.25);if(e.v>-.5)blob(e.x*1.12,headY-.02,.1,.24,shade(skin,.72),k*-.25)}}
+  if(sp==='dog'){for(const k of [-1,1]){const e=P(k*1.4);if(e.v>-.5)blob(e.x*1.4,headY-.03,.1,.23,shade(skin,.72),k*.18)}}
   if(sp==='llama'){blob(-sy*.05,headY+.42,.24,.12,shade(skin,1.08))}
   // cara
   if(!back){
@@ -117,13 +117,15 @@
    if(style==='curly'){for(let i=0;i<14;i++){const a=Math.PI*(i/13);blob(Math.cos(a)*HR*1.12,headY+.06+Math.sin(a)*HR*1.1,.14,.13,hair,0,true)}}
    if(back){blob(0,headY+.02,HR*1.05,HR*1.12,hair)}
    const fx=-sy*.18;const g=ctx.createLinearGradient(0,Y(headY+HR*1.2),0,Y(headY));g.addColorStop(0,shade(hair,1.18));g.addColorStop(1,shade(hair,.86));
-   ctx.beginPath();ctx.moveTo(X(-HR*1.04),Y(headY-.04));ctx.bezierCurveTo(X(-HR*1.14),Y(headY+HR*1.32),X(HR*1.14),Y(headY+HR*1.32),X(HR*1.04),Y(headY-.04));
+   ctx.beginPath();ctx.moveTo(X(-HR*1.04),Y(headY-.04));ctx.bezierCurveTo(X(-HR*1.16),Y(headY+HR*1.52),X(HR*1.16),Y(headY+HR*1.52),X(HR*1.04),Y(headY-.04));
    if(!back){ctx.quadraticCurveTo(X(HR*.86),Y(headY+.16),X(HR*.5+fx),Y(headY+.2));ctx.quadraticCurveTo(X(fx),Y(headY+.12),X(-HR*.4+fx),Y(headY+.24));ctx.quadraticCurveTo(X(-HR*.9),Y(headY+.2),X(-HR*1.04),Y(headY-.04))}
    ctx.closePath();ctx.fillStyle=g;if(style==='shaved'){ctx.globalAlpha=.45}ctx.fill();ctx.globalAlpha=1;if(style!=='shaved'){ctx.lineWidth=lw;ctx.strokeStyle=shade(hair,.6);ctx.stroke()}
    if(style==='wavy'){for(let i=-2;i<=2;i++)blob(i*.17,headY+HR*1.02-.03*Math.abs(i),.13,.08,hair,i*.25,true);for(const k of [-1,1]){const e=P(k*1.35);if(e.v>-.3)blob(e.x*1.08,headY-.08,.09,.2,hair,0,true)}}
    if(style==='long'){for(const k of [-1,1]){const e=P(k*1.3);if(e.v>-.35)blob(e.x*1.1,headY-.24,.11,.42,hair,k*.05)}}
    if(style==='bun')blob(-sy*.04,headY+HR*1.16,.16,.14,hair);
-   if(style==='short'){for(const k of [-1,1]){const e=P(k*1.32);if(e.v>-.2)blob(e.x*1.06,headY-.02,.05,.1,hair,0,true)}}
+   if(style==='short'){for(const k of [-1,1]){const e=P(k*1.32);if(e.v>-.2)blob(e.x*1.06,headY-.02,.05,.1,hair,0,true)}for(let i=-2;i<=2;i++)blob(i*.12-sy*.05,headY+HR*1.08-.02*Math.abs(i),.11,.07,hair,i*.3,true)}
+   if(style==='joven'){for(let i=-3;i<=3;i++)blob(i*.1-sy*.06,headY+HR*1.12-.025*Math.abs(i)+(i%2?.03:0),.1,.09,hair,i*.35,true);blob(HR*.45,headY+HR*.86,.16,.07,hair,-.5,true);for(const k of [-1,1]){const e=P(k*1.32);if(e.v>-.2)blob(e.x*1.06,headY-.02,.045,.08,hair,0,true)}}
+   if(style==='rulos'){for(let i=0;i<9;i++){const a=Math.PI*(.12+.76*i/8);blob(Math.cos(a)*HR*.95,headY+.1+Math.sin(a)*HR*1.08,.1,.1,hair,0,true)}}
   }
   if(gar.cap){blob(0,HY+.36,HR*1.02,.22,gar.cap);if(!back){const v=P(0);blob(v.x*1.2,HY+.2,.34*Math.max(.35,cy),.07,shade(gar.cap,.85))}blob(hx,HY+.58,.04,.035,shade(gar.cap,1.25))}
   arms.filter(a=>a.z<=0).forEach(drawArm);

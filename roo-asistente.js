@@ -6,7 +6,7 @@
  const en=()=>($('#lang')||{}).value==='en';
  const staffMode=()=>/^#equipo/.test(location.hash);
  const me=()=>{try{const A=window.RukaApp;return A&&A.S.staff?A.STAFF.find(x=>x.id===A.S.staff)||null:null}catch{return null}};
- const goSec=id=>{const go=()=>{const el=document.getElementById(id);if(el)el.scrollIntoView({behavior:'smooth',block:'start'})};if(location.hash==='#inicio'||location.hash==='#carta'&&id==='carta'){go()}else{location.hash=id==='carta'?'carta':'inicio';setTimeout(go,450)}};
+ const goSec=id=>{const pg=id==='carta'?'carta':'visita';if(location.hash!=='#'+pg)location.hash=pg;else window.scrollTo({top:0,behavior:'smooth'})};
  const C={
   es:{hi:'Hola, soy Roo. ¿En qué te ayudo?',sub:'Respuestas rápidas',close:'Cerrar',
    q:[['carta','Ver la carta'],['reco','¿Qué me recomiendas?'],['reserva','Reservar una mesa'],['visita','Horario y dirección'],['wa','Escribir por WhatsApp']],
@@ -31,14 +31,23 @@
     admin:['Check "Supplies": red ones are running out.','Look at today\'s bookings.','"Reports" shows sales by hour and product.'],
     gerencia:['Check "Tables" and "Kitchen & bar" to follow the service.','"Menu & costs" changes prices and marks "Sold out".','"Schedules & attendance" builds the shifts.','"Reports" shows sales and margin.']}}};
  const L=()=>C[en()?'en':'es'];
- const box=document.createElement('div');box.id='roo';box.innerHTML=`<button type="button" id="rooFab" aria-expanded="false" aria-controls="rooPanel"><canvas width="46" height="46" data-ruka-avatar data-pose="waving" data-skin="1" data-hair="1" data-hairstyle="long" data-outfit="15" data-yaw="-10" aria-hidden="true"></canvas><b>Roo</b></button><section id="rooPanel" hidden aria-live="polite"><header><canvas width="56" height="70" data-ruka-avatar data-pose="waving" data-skin="1" data-hair="1" data-hairstyle="long" data-outfit="15" data-yaw="-10" aria-hidden="true"></canvas><div><b id="rooH"></b><small id="rooS"></small></div><button type="button" id="rooX" aria-label="Cerrar">×</button></header><div id="rooBody"></div></section>`;
+ const box=document.createElement('div');box.id='roo';box.innerHTML=`<button type="button" id="rooFab" aria-expanded="false" aria-controls="rooPanel"><canvas width="46" height="46" data-ruka-avatar data-pose="waving" data-skin="1" data-hair="1" data-hairstyle="long" data-outfit="15" data-yaw="-10" aria-hidden="true"></canvas><b>Roo</b></button><button type="button" id="rooMin" aria-label="Achicar a Roo">–</button><section id="rooPanel" hidden aria-live="polite"><header><canvas width="56" height="70" data-ruka-avatar data-pose="waving" data-skin="1" data-hair="1" data-hairstyle="long" data-outfit="15" data-yaw="-10" aria-hidden="true"></canvas><div><b id="rooH"></b><small id="rooS"></small></div><button type="button" id="rooX" aria-label="Cerrar">×</button></header><div id="rooBody"></div></section>`;
  document.body.appendChild(box);
+ /* Roo se puede mover hacia arriba o abajo, achicar y cerrar siempre */
+ try{const y=+localStorage.getItem('roo-bottom');if(y)box.style.bottom=y+'px';if(localStorage.getItem('roo-min')==='1')box.classList.add('min')}catch{}
  const fab=$('#rooFab'),panel=$('#rooPanel'),body=$('#rooBody');
  const open=v=>{panel.hidden=!v;fab.setAttribute('aria-expanded',String(v));box.classList.toggle('on',v)};
  function renderClient(msg){const l=L();$('#rooH').textContent=l.hi;$('#rooS').textContent=l.sub;body.innerHTML=(msg?`<p class="roo-msg">${msg}</p>`:'')+`<div class="roo-q">${l.q.map(([k,v])=>`<button type="button" data-roo="${k}">${v}</button>`).join('')}</div>`}
  function renderGuide(){const l=L(),u=me(),st=u?(l.steps[u.role]||l.steps.mozo):l.none;$('#rooH').textContent=l.gH;$('#rooS').textContent=l.gSub;body.innerHTML=`<ol class="roo-steps">${st.map(s=>`<li>${s}</li>`).join('')}</ol><button type="button" class="btn main small" id="rooGot">${l.got}</button>`}
  const render=()=>{$('#rooX').setAttribute('aria-label',L().close);staffMode()?renderGuide():renderClient()};
- fab.addEventListener('click',()=>{const v=panel.hidden;render();open(v)});
+ let drag=null,dragged=false;
+ fab.addEventListener('pointerdown',e=>{drag={y:e.clientY,b:parseFloat(getComputedStyle(box).bottom)||84};dragged=false});
+ addEventListener('pointermove',e=>{if(!drag)return;const dy=drag.y-e.clientY;if(Math.abs(dy)>8)dragged=true;if(dragged){const nb=Math.max(12,Math.min(innerHeight-140,drag.b+dy));box.style.bottom=nb+'px';e.preventDefault()}},{passive:false});
+ addEventListener('pointerup',()=>{if(drag&&dragged){try{localStorage.setItem('roo-bottom',parseInt(box.style.bottom))}catch{}}drag=null});
+ fab.addEventListener('click',e=>{if(dragged){dragged=false;e.preventDefault();return}if(box.classList.contains('min')){box.classList.remove('min');try{localStorage.setItem('roo-min','0')}catch{}return}const v=panel.hidden;render();open(v)});
+ $('#rooMin').addEventListener('click',e=>{e.stopPropagation();open(false);box.classList.add('min');try{localStorage.setItem('roo-min','1')}catch{}});
+ document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!box.contains(e.target))open(false)});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!panel.hidden)open(false)});
  $('#rooX').addEventListener('click',()=>open(false));
  body.addEventListener('click',e=>{const b=e.target.closest('[data-roo]');if(b){const k=b.dataset.roo,l=L();renderClient(l.a[k]);if(k==='carta')goSec('carta');if(k==='reserva')goSec('espacio');if(k==='visita')goSec('visita');if(k==='wa'){const w=$('#waFab');if(w){w.classList.add('nudge');setTimeout(()=>w.classList.remove('nudge'),1600)}}return}
   if(e.target.id==='rooGot'){open(false);const u=me();try{localStorage.setItem('roo-guia-'+(u?u.role:'login'),'1')}catch{}}});
@@ -49,6 +58,6 @@
   if(staffMode()){const u=me(),k='roo-guia-'+(u?u.role:'login');if(u&&u.role!==lastRole){lastRole=u.role;let seen=false;try{seen=!!localStorage.getItem(k)}catch{}if(!seen){renderGuide();open(true)}}}
   else if(!panel.hidden&&$('#rooGot'))open(false)}
  addEventListener('hashchange',()=>setTimeout(check,60));document.addEventListener('click',()=>setTimeout(check,120));
- $('#lang')&&$('#lang').addEventListener('change',()=>{if(!panel.hidden)render()});
+ $('#lang')&&$('#lang').addEventListener('change',()=>{if(!panel.hidden)render();$('#rooMin').setAttribute('aria-label',en()?'Make Roo small':'Achicar a Roo')});
  setTimeout(check,400);
 })();

@@ -14,7 +14,7 @@ const POINTS=[['N5',29.8,35.5,11,10],['N6',50.5,35.5,11,10],['S3',29.7,49.3,13,1
 
 /* Equipo de demostración (perfiles de la demo de Ro) */
 const STAFF=[
- {id:'MOZ-01',role:'mozo',es:'Mozo 1',en:'Server 1',av:{skin:1,hair:0,hairstyle:'short',outfit:15}},
+ {id:'MOZ-01',role:'mozo',es:'Mozo 1',en:'Server 1',av:{skin:1,hair:0,hairstyle:'joven',outfit:15}},
  {id:'BAR-01',role:'barra',es:'Barista 1',en:'Barista 1',av:{skin:2,hair:1,hairstyle:'wavy',outfit:13}},
  {id:'COC-01',role:'cocina',es:'Cocina 1',en:'Kitchen 1',av:{skin:3,hair:0,hairstyle:'short',outfit:11}},
  {id:'CAJ-01',role:'caja',es:'Caja 1',en:'Cashier 1',av:{skin:0,hair:4,hairstyle:'curly',outfit:14}},
@@ -23,9 +23,9 @@ const STAFF=[
 const TABS={
  mesas:['▦','Mesas','Tables'],pedidos:['☰','Pedidos','Orders'],cola:['♨','Cocina y barra','Kitchen & bar'],caja:['S/','Caja y cobro','Cash & payment'],
  reservas:['◷','Reservas','Bookings'],inventario:['▤','Insumos','Supplies'],carta:['✎','Carta y costos','Menu & costs'],promos:['✦','Promociones','Promotions'],
- equipo:['☺','Equipo y avatares','Team & avatars'],qr:['⌗','QR de mesas','Table QR codes'],conex:['⇄','Conexiones','Connections'],turnos:['◴','Horarios y asistencia','Schedules & attendance'],reportes:['↗','Reportes','Reports'],permisos:['⚙','Permisos','Permissions'],sedes:['⌂','Sedes','Locations']};
+ equipo:['☺','Equipo y avatares','Team & avatars'],qr:['⌗','QR de mesas','Table QR codes'],conex:['⇄','Conexiones','Connections'],turnos:['◴','Horarios y asistencia','Schedules & attendance'],reportes:['↗','Reportes','Reports'],permisos:['⚙','Permisos','Permissions'],sedes:['⌂','Sedes','Locations'],clientes:['☺','Clientes','Customers']};
 const ROLE_TABS={mozo:['mesas','pedidos','reservas','turnos','equipo'],barra:['cola','pedidos','inventario','turnos','equipo'],cocina:['cola','pedidos','inventario','turnos','equipo'],
- caja:['caja','mesas','pedidos','reservas','reportes','conex','turnos','equipo'],admin:['mesas','pedidos','cola','inventario','reservas','reportes','turnos','equipo'],gerencia:['mesas','pedidos','cola','caja','reservas','inventario','carta','promos','equipo','turnos','qr','conex','reportes','permisos','sedes']};
+ caja:['caja','mesas','pedidos','reservas','reportes','conex','turnos','equipo'],admin:['mesas','pedidos','cola','inventario','reservas','reportes','clientes','turnos','equipo'],gerencia:['mesas','pedidos','cola','caja','reservas','inventario','carta','promos','equipo','turnos','qr','conex','reportes','permisos','sedes','clientes']};
 
 /* Traducción de la carta al inglés (solo presentación; nombres propios se mantienen) */
 const CAT_EN={'Café':'Coffee','Cacao':'Cacao','Mocktail':'Mocktails','Infusión fría':'Iced infusion','Postre':'Desserts','Bebida de temporada':'Seasonal drink','Papas nativas':'Native potatoes','Wraps':'Wraps'};
@@ -340,14 +340,15 @@ function mapReset(){mapSel=null;mapZoom=1;mapApply()}
 let view='public';
 function gateWord(){const w=$('#intro .intro-word');if(w){w.classList.add('plat');}if(w){const pw=t('platWord');w.innerHTML='<span class="r-soft">'+esc(pw.charAt(0))+'</span>'+(pw.length>2?esc(pw.slice(1,-1))+'<span class="o2">'+esc(pw.slice(-1))+'</span>':esc(pw.slice(1)))}let tg=$('#intro .intro-tag');if(!tg){tg=document.createElement('p');tg.className='intro-tag';const acts=$('#intro .intro-acts');acts&&acts.parentNode.insertBefore(tg,acts)}tg.textContent=t('gateTag')}
 function route(){let h=location.hash.slice(1);const app=$('#app');if(h===''){h='ingresar';history.replaceState(null,'','#ingresar')}
- document.body.classList.toggle('home',h==='ruka');
+ document.body.classList.toggle('home',h==='ruka');$('#pubnav').hidden=false;document.body.classList.toggle('in-staff',h==='equipo'||h.startsWith('equipo-'));
  if(h==='ruka'){view='home';document.body.classList.remove('gate');document.body.classList.add('ready');try{sessionStorage.setItem('ruka-intro','1')}catch{}app.innerHTML=homeView();window.scrollTo(0,0);applyText();return}
  if(h.startsWith('mesa-')&&TABLES[h.slice(5)]){S.table=h.slice(5);save();history.replaceState(null,'','#carta');}
  if(h==='ingresar'){view='platform';app.innerHTML=platformView();window.scrollTo(0,0);gateWord();document.body.classList.remove('ready');document.body.classList.add('gate');applyText();renderCart();applyMotion(app);return}
  if(h==='plataforma'||h==='pedir-demo'||h==='disenos'){view='platform';app.innerHTML=platformView();if(h!=='plataforma'){const tg=document.getElementById(h);if(tg)setTimeout(()=>tg.scrollIntoView({behavior:reduce.matches?'auto':'smooth'}),300)}else window.scrollTo(0,0)}
- else if(h==='equipo'||h.startsWith('equipo-')){view=S.staff?'staff':'login';$('#pubnav').hidden=false;app.innerHTML=S.staff?staffView():loginView();window.scrollTo(0,0);if(view==='staff'){drawSpots();mapApply()}}
+ else if(h==='equipo'||h.startsWith('equipo-')){view=S.staff?'staff':'login';$('#pubnav').hidden=true;app.innerHTML=S.staff?staffView():loginView();window.scrollTo(0,0);if(view==='staff'){drawSpots();mapApply()}}
  else{const wasPublic=view==='public'&&app.querySelector('.hero');view='public';if(!wasPublic||route.force){app.innerHTML=publicView();route.force=false}
-  const target=h&&h!=='inicio'?document.getElementById(location.hash.slice(1)):null;if(target)setTimeout(()=>target.scrollIntoView({behavior:reduce.matches?'auto':'smooth'}),wasPublic?0:350);else if(!wasPublic)window.scrollTo(0,0)}
+  const pg=PAGES[h];app.dataset.page=pg?h:'';if(pg){$$('#app > section.s').forEach(x=>x.hidden=!pg.includes(x.id));const bk=$('#pageBack');if(bk)bk.hidden=false}else{$$('#app > section.s').forEach(x=>x.hidden=false);const bk=$('#pageBack');if(bk)bk.hidden=true}
+  const target=pg?null:h&&h!=='inicio'?document.getElementById(location.hash.slice(1)):null;if(pg)window.scrollTo(0,0);if(target)setTimeout(()=>target.scrollIntoView({behavior:reduce.matches?'auto':'smooth'}),wasPublic?0:350);else if(!wasPublic)window.scrollTo(0,0)}
  applyText();renderCart();applyMotion(app)}
 
 /* ===== movimiento ===== */
@@ -436,7 +437,7 @@ document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
  if(f.id==='cellForm'){ensureTeam();const [id,i]=f.dataset.cell.split('|');const r=S.roster.find(x=>x.id===id);const k=$('#cKind').value;r.week[+i]=k==='none'?null:k==='off'?{off:1}:{a:$('#cA').value,b:$('#cB').value,p:$('#cP').value.trim()};save();dlg.close();refreshPanel();toast(t('tmSaved'))}
  if(f.id==='reqForm'){ensureTeam();S.reqs.unshift({id:S.nextReq++,by:me().id,type:$('#rqType').value,date:$('#rqDate').value,note:$('#rqNote').value.trim(),at:Date.now(),st:null});save();refreshPanel();toast(t('tmSent'))}
  if(f.id==='leadForm'){const ok=$('#lOk'),bz=$('#lBiz').value.trim(),w=$('#lWa').value.trim();ok.hidden=false;if(!bz||!w){ok.textContent=S.lang==='en'?'Please add the business name and WhatsApp.':'Completa el nombre del negocio y el WhatsApp.';return}S.leads.unshift({biz:bz,rubro:$('#lRub').value,skin:$('#lSkin').value,name:$('#lName').value.trim(),wa:w,at:Date.now()});setSkin($('#lSkin').value);save();ok.textContent=t('leadOk')(bz);f.reset()}
- if(f.id==='accForm'){const n=$('#aName').value.trim();if(!n)return;S.account={name:n};save();dlg.close();toast(t('accOk')(n))}
+ if(f.id==='accForm'){const n=$('#aName').value.trim(),wa=($('#aWa').value||'').replace(/\D/g,'');if(!n)return;S.account={name:n,wa};if(wa){S.customers=S.customers||{};const c=S.customers[wa]||{stamps:0};c.name=n;c.at=c.at||Date.now();S.customers[wa]=c}save();dlg.close();toast(t('accOk')(n))}
  if(f.id==='codeForm'){const c=$('#code').value.trim().toUpperCase();const lc=c.toLowerCase();const s=STAFF.find(x=>x.id===c)||STAFF.find(x=>x.es.toLowerCase().startsWith(lc)||x.en.toLowerCase().startsWith(lc)||x.role===lc||(S.titles&&S.titles[x.id]&&S.titles[x.id].toLowerCase().startsWith(lc)));if(s){S.staff=s.id;tab=null;save();route()}else toast(S.lang==='en'?'Code not found. Try MOZ-01, CAJ-01 or GER-01.':'Código no encontrado. Prueba MOZ-01, CAJ-01 o GER-01.')}
  if(f.id==='avForm'){const c=$('#avBig');S.avatars[S.staff]={skin:+c.dataset.skin,hair:+c.dataset.hair,hairstyle:c.dataset.hairstyle,outfit:+c.dataset.outfit,pose:c.dataset.pose,species:c.dataset.species||'human',yaw:+c.dataset.yaw};save();toast(t('saved'));$('#app').innerHTML=staffView();applyText()}
  if(f.id==='payForm'){const msg=$('#payMsg');msg.hidden=false;const sel=cajaTable;const ords=TABLES[sel]?tableOrders(sel):openOrders().filter(o=>'o'+o.id===sel);const lines=ords.flatMap(o=>o.items);const tot=Math.round(lines.reduce((a,x)=>a+P[x.id].price*x.q,0)*100)/100;
@@ -449,7 +450,7 @@ document.addEventListener('submit',e=>{const f=e.target;e.preventDefault();
   if(voucher==='boleta'&&dni&&!/^\d{8}$/.test(dni)){msg.textContent=en?'The DNI has 8 digits.':'El DNI tiene 8 dígitos.';return}
   if(voucher==='factura'&&!/^\d{11}$/.test(ruc||'')){msg.textContent=en?'The RUC has 11 digits.':'El RUC tiene 11 dígitos.';return}
   lines.forEach(x=>P[x.id].recipe.forEach(r=>{if(I[r.id]&&I[r.id].cost!==null)move(r.id,-r.qty*x.q,'Venta')}));
-  let stamps=0;if(wa){stamps=lines.filter(x=>P[x.id].category==='Café').reduce((a,x)=>a+x.q,0);const c=S.customers[wa]||{stamps:0};c.stamps+=stamps;S.customers[wa]=c}
+  let stamps=0;if(wa){stamps=lines.filter(x=>P[x.id].category==='Café').reduce((a,x)=>a+x.q,0);const c=S.customers[wa]||{stamps:0};c.stamps+=stamps;c.spent=Math.round(((c.spent||0)+tot)*100)/100;c.visits=(c.visits||0)+1;c.last=Date.now();S.customers[wa]=c}
   ords.forEach(o=>o.status='Pagado');const n=(voucher==='factura'?'F001-':voucher==='ticket'?'T001-':'B001-')+String(S.nextSale++).padStart(6,'0');const tip=Math.round((parseFloat(($('#tip')?.value||'0').replace(',','.'))||0)*100)/100;
   lastReceipt={n,v:voucher,doc:voucher==='factura'?ruc:dni,lines,total:tot,pays,op,change,stamps,at:Date.now()};S.sales.push({n,total:tot,pays,lines,at:Date.now(),by:S.staff,v:voucher,tip});cajaTable=null;mixed=false;save();refreshPanel();toast(t('emitted'))}
  if(f.id==='openShift'){const v=parseFloat(($('#opening').value||'0').replace(',','.'))||0;S.shift={open:true,opening:v,openedAt:Date.now(),by:S.staff,closes:S.shift.closes};save();refreshPanel();toast(t('shiftOpened'))}
@@ -564,7 +565,7 @@ function reportesV3(){const tot=S.sales.reduce((a,x)=>a+x.total,0);const cost=S.
 function permisosV3(){S.perm=S.perm||{};S.titles=S.titles||{};return `<h2>${esc(tr('Permisos y puestos','Permissions and roles'))}</h2><p class="lead">${esc(tr('Elige qué pantallas ve cada persona y cambia su puesto cuando crezca.','Choose which screens each person sees and change their role as they grow.'))}</p><div class="perm-grid">${STAFF.filter(s=>s.role!=='gerencia').map(s=>{const cur=tabsOf(s);return `<article class="tk perm">${avatar(s.id,'','idle',72,90)}<div><label>${esc(tr('Puesto','Role'))}<input data-v3title="${s.id}" value="${esc(titleOf(s))}"></label><div class="perm-tabs">${ALLTABS.filter(k=>k!=='permisos').map(k=>`<button type="button" data-v3perm="${s.id}|${k}" aria-pressed="${cur.includes(k)}">${esc(S.lang==='en'?TABS[k][2]:TABS[k][1])}</button>`).join('')}</div><button class="link" data-v3permreset="${s.id}">${esc(tr('Volver a lo de su puesto','Reset to role default'))}</button></div></article>`}).join('')}</div>`}
 
 function panel(k){return (SEDES.length>1?`<div class="sede-pill">⌂ ${esc(sedeName(SEDE))}</div>`:'')+panel0(k)}
-function panel0(k){if(k==='equipo')return equipoV3();if(k==='pedidos')return pedidosV3();if(k==='cola')return colaV3();if(k==='caja')return cajaV3();if(k==='inventario')return invV3();if(k==='carta')return cartaV3();if(k==='promos')return promosV3();if(k==='reportes')return reportesV3();if(k==='permisos')return permisosV3();if(k==='sedes')return sedesV3();return panelBase(k)}
+function panel0(k){if(k==='equipo')return equipoV3();if(k==='pedidos')return pedidosV3();if(k==='cola')return colaV3();if(k==='caja')return cajaV3();if(k==='inventario')return invV3();if(k==='carta')return cartaV3();if(k==='promos')return promosV3();if(k==='reportes')return reportesV3();if(k==='permisos')return permisosV3();if(k==='sedes')return sedesV3();if(k==='clientes')return clientesV3();return panelBase(k)}
 
 /* Eventos nuevos */
 document.addEventListener('click',e=>{const el=e.target;const q=s=>el.closest&&el.closest(s);let b;
@@ -608,7 +609,7 @@ function staffView(){const u=me();const tabs=tabsOf(u);if(!tabs.includes(tab))ta
 /* Equipo y avatares: dibujos que se tocan, gerencia edita a todos */
 let avEditFor=null;
 const SPECIES=[['human','Persona','Person'],['llama','Llama','Llama'],['cat','Gato','Cat'],['dog','Perro','Dog'],['bear','Oso','Bear'],['horse','Caballo','Horse'],['owl','Búho','Owl'],['eagle','Águila','Eagle'],['butterfly','Mariposa','Butterfly'],['capybara','Capibara','Capybara']];
-const HAIRS=[['short','Corto','Short'],['wavy','Ondulado','Wavy'],['long','Largo','Long'],['curly','Rizado','Curly'],['bun','Moño','Bun'],['shaved','Rapado','Shaved']];
+const HAIRS=[['joven','Juvenil','Youthful'],['rulos','Rulos cortos','Short curls'],['short','Corto','Short'],['wavy','Ondulado','Wavy'],['long','Largo','Long'],['curly','Rizado','Curly'],['bun','Moño','Bun'],['shaved','Rapado','Shaved']];
 const ORDER={admin:0,mozo:1,barra:2,cocina:3,caja:4,gerencia:5};
 function equipoV3(){const u=me(),mgr=['gerencia'].includes(u.role);const who=mgr&&avEditFor&&STAFF.find(s=>s.id===avEditFor)?avEditFor:u.id;const a=avatarOf(who),pal=RukaAvatar.palette;
  const cv=(o,w,h)=>`<canvas width="${w}" height="${h}" data-ruka-avatar data-pose="idle" data-skin="${o.skin??a.skin??2}" data-hair="${o.hair??a.hair??0}" data-hairstyle="${esc(o.hairstyle??a.hairstyle??'short')}" data-outfit="${o.outfit??a.outfit??0}" data-species="${esc(o.species??a.species??'human')}" data-age="${esc(o.age??a.age??'adult')}" data-yaw="-8" aria-hidden="true"></canvas>`;
@@ -641,9 +642,11 @@ function photoStrip(){const pics=['B02','S01','P01','B06','S03','B03','P04','B07
 function publicTop(){const words2=[tr('Bienvenido a RUKA','Welcome to RUKA'),t('rwH')+': '+t('rwP'),t('st1'),t('st2').replace(/,$/,''),t('st3'),tr('El escenario está abierto','The stage is open'),tr('Pausa, toma un café','Pause, have a coffee')];const run=words2.map(x=>`<span>${esc(x)}</span>`).join('<i>●</i>');
  const pics=['B02','S01','P01','B06','S03','B03','P04','B07','S02','P02'];
  const tiles=[['#carta','☕',t('nav.menu')],['#visita','◷',tr('Reservar','Book')],['#agenda','♪',t('nav.agenda')],['#sedes','⌖',tr('Ubícanos','Find us')]];
- return `<div class="v3pub"><div class="marquee drag-run" aria-label="${esc(t('rwH'))}"><div class="mq-in">${run}<i>●</i>${run}<i>●</i></div></div>
+ const mq=`<div class="marquee drag-run" aria-label="${esc(t('rwH'))}"><div class="mq-in">${run}<i>●</i>${run}<i>●</i></div></div>`;
+ return `<div class="v3pub">
  <div class="wrap v3head"><div class="v3brand"><h1>RUKA</h1><small>${esc(tr('Café cultural · Arequipa','Cultural café · Arequipa'))}</small></div>
  <nav class="v3tiles" aria-label="${esc(tr('Accesos','Shortcuts'))}">${tiles.map(([h,ic,l])=>`<a href="${h}"><span aria-hidden="true">${ic}</span>${esc(l)}</a>`).join('')}<a href="https://wa.me/51980598517" target="_blank" rel="noopener" class="wa"><span aria-hidden="true">✆</span>WhatsApp</a></nav></div>
+ ${mq}<div class="wrap page-back" id="pageBack" hidden><a href="#ruka" class="back-l">‹ ${esc(tr('Volver al inicio','Back to home'))}</a></div>
  </div>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-avset]');if(!b)return;const [k,v]=b.dataset.avset.split('|');const c=$('#avBig');if(!c)return;c.dataset[k]=v;$$('[data-avset]').filter(x=>x.dataset.avset.startsWith(k+'|')).forEach(x=>x.setAttribute('aria-pressed',String(x===b)));if(k==='species'||k==='age')$$('.av-tile canvas').forEach(x=>{if(k==='age')x.dataset.age=v})});
 document.addEventListener('submit',e=>{if(e.target.id!=='avForm')return;e.preventDefault();e.stopImmediatePropagation();const c=$('#avBig');const w=c.dataset.for||S.staff;S.avatars[w]={skin:+c.dataset.skin,hair:+c.dataset.hair,hairstyle:c.dataset.hairstyle,outfit:+c.dataset.outfit,pose:c.dataset.pose,species:c.dataset.species||'human',age:c.dataset.age||'adult'};save();toast(t('saved'));refreshPanel()},true);
@@ -675,6 +678,7 @@ function homeView(){const en=S.lang==='en';
  <div class="home-top"><button class="home-lang" data-hlang>${en?'ES':'EN'}</button></div>
  <div class="home-in"><p class="home-k">${esc(en?'Cultural café · Arequipa':'Café cultural · Arequipa')}</p><h1>RUKA</h1><p class="home-p">${esc(en?'Coffee, food and culture in one place.':'Café, comida y cultura en un solo lugar.')}</p>
  <nav class="home-btns" aria-label="${esc(en?'Options':'Opciones')}">${b.map(([h,ic,l,d,c])=>`<a href="${h}" class="${c}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="hi" aria-hidden="true">${ic}</span><span><b>${esc(l)}</b><small>${esc(d)}</small></span></a>`).join('')}</nav>
+ <button type="button" class="home-acc" data-act="account">☺ ${esc(en?'Create your account':'Crea tu cuenta')}<small>${esc(en?'Collect stamps and get discounts':'Suma sellos y recibe descuentos')}</small></button>
  <p class="home-rw">${esc(en?'RUKA Rewards: 7 coffees and 3 come with 20% off':'RUKA Rewards: 7 cafés y 3 con 20% de descuento')}</p></div>
  <footer class="home-ft">${esc(en?'Made with':'Hecho con')} Roo</footer></section>`}
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-hlang]');if(b){const m=$('#lang');m.value=S.lang==='en'?'es':'en';m.dispatchEvent(new Event('change',{bubbles:true}));if(view==='home')$('#app').innerHTML=homeView()}});
@@ -692,6 +696,19 @@ document.addEventListener('submit',e=>{if(!e.target||e.target.id!=='staffAddForm
  S.extra=(S.extra||[]).concat([x]);STAFF.push(x);ensureTeam();if(ROLE_AREA[r])S.roster.push({id:'X'+id,area:ROLE_AREA[r],name:n,staff:id,pdf:0,week:Array.from({length:7},()=>({off:1}))});avEditFor=id;save();refreshPanel();bigToast(tr('Persona añadida','Person added'),n+' · '+id,'ok')},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-v3delstaff]');if(!b)return;const id=b.dataset.v3delstaff;S.extra=(S.extra||[]).filter(x=>x.id!==id);if(S.roster)S.roster=S.roster.filter(r=>r.staff!==id);const k=STAFF.findIndex(s=>s.id===id);if(k>=0)STAFF.splice(k,1);avEditFor=null;save();refreshPanel()},true);
 document.addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('[data-pubsede]');if(b){setTimeout(()=>{const x=$('#rSede');if(x)x.value=b.dataset.pubsede},50)}});
+
+/* Páginas separadas para el cliente: cada botón abre solo su parte */
+const PAGES={carta:['carta'],visita:['espacio','visita'],agenda:['agenda'],sedes:['sedes'],espacio:['espacio','visita']};
+/* Clientes con cuenta: gerencia y administración ven quién consume más y les dan un descuento */
+const DISC=[0,5,10,15,20];
+function clientesV3(){const L_=Object.entries(S.customers||{}).map(([wa,c])=>Object.assign({wa},c)).sort((a,b)=>(b.spent||0)-(a.spent||0));
+ return `<h2>${esc(tr('Clientes','Customers'))}</h2><p class="lead">${esc(tr('Quienes crearon su cuenta en la web. Los que más consumen salen primero. El descuento que elijas lo ve caja al cobrar.','People who created an account on the site. Top spenders come first. The discount you pick shows up for the cashier at checkout.'))}</p>
+ ${L_.length?`<div class="cli-grid">${L_.map((c,i)=>`<article class="tk cli"><header><b>${i<3?['🥇','🥈','🥉'][i]+' ':''}${esc(c.name||tr('Sin nombre','No name'))}</b><small>${esc(c.wa)}</small></header><dl><div><dt>${esc(tr('Consumo','Spent'))}</dt><dd>${money(c.spent||0)}</dd></div><div><dt>${esc(tr('Visitas','Visits'))}</dt><dd>${c.visits||0}</dd></div><div><dt>${esc(tr('Sellos','Stamps'))}</dt><dd>${c.stamps||0}</dd></div></dl><label>${esc(tr('Descuento','Discount'))}<select data-cdisc="${esc(c.wa)}">${DISC.map(d=>`<option value="${d}" ${+(c.disc||0)===d?'selected':''}>${d?d+'%':tr('Sin descuento','None')}</option>`).join('')}</select></label></article>`).join('')}</div>`:`<p class="note">${esc(tr('Todavía nadie creó su cuenta. El botón "Crea tu cuenta" está en la portada de RUKA.','Nobody has created an account yet. The "Create your account" button is on the RUKA home screen.'))}</p>`}`}
+document.addEventListener('change',e=>{const x=e.target;if(x&&x.dataset&&x.dataset.cdisc!=null){const c=S.customers[x.dataset.cdisc];if(c){c.disc=+x.value;save();toast(tr('Descuento guardado','Discount saved'))}}});
+document.addEventListener('input',e=>{const x=e.target;if(!x||x.id!=='rwWa')return;const wa=x.value.replace(/\D/g,''),c=(S.customers||{})[wa];let h=$('#rwHint');if(!h){h=document.createElement('small');h.id='rwHint';h.className='rw-hint';x.insertAdjacentElement('afterend',h)}h.textContent=c?(c.name||wa)+(c.disc?' · '+tr('Descuento de cliente','Customer discount')+' '+c.disc+'%':' · '+tr('Cliente con cuenta','Account holder')):''});
+
+/* Botones flotantes: se esconden al bajar para no tapar "Agregar", y vuelven al subir */
+(()=>{let y=scrollY,tm=null;addEventListener('scroll',()=>{const d=scrollY-y;y=scrollY;if(Math.abs(d)<4)return;document.body.classList.toggle('fab-hide',d>0&&scrollY>120);clearTimeout(tm);tm=setTimeout(()=>document.body.classList.remove('fab-hide'),1400)},{passive:true})})();
 /* ===== Sedes: cada sede con su caja, pedidos, inventario, personal y horarios ===== */
 const sedeName=id=>{const x=SEDES.find(z=>z.id===id);return x?x.n:id};
 const readSede=id=>{if(id===SEDE)return S;try{return Object.assign(fresh(),JSON.parse(localStorage.getItem(keyOf(id))||'{}'))}catch{return fresh()}};
@@ -714,5 +731,5 @@ document.addEventListener('click',e=>{const g=e.target.closest&&e.target.closest
 let seen=false;try{seen=sessionStorage.getItem('ruka-intro')==='1'}catch{}
 if(location.hash===''||location.hash==='#'||location.hash==='#ingresar'){}else if(seen||reduce.matches||/^#(mesa-|carta)/.test(location.hash))document.body.classList.add('ready');else{try{sessionStorage.setItem('ruka-intro','1')}catch{}setTimeout(()=>document.body.classList.add('ready'),1300)}
 route();runStrips();
-window.RukaApp={get S(){return S},STAFF,save:()=>save()};
+window.RukaApp={get S(){return S},STAFF,save:()=>save(),setLang:l=>{route.force=true;setLang(l)}};
 }

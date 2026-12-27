@@ -34,6 +34,14 @@ Cambia `tu-proyecto.vercel.app` por la dirección que te dé Vercel:
 
 Cada vez que subas archivos nuevos al repositorio, Vercel actualiza la web solo.
 
+## Actualizar la web (cuando te mande una versión nueva)
+
+1. Descomprime el archivo nuevo.
+2. En GitHub, abre tu repositorio y toca **Add file** y luego **Upload files**.
+3. Arrastra todo el contenido de la carpeta nueva. GitHub reemplaza los archivos que tienen el mismo nombre.
+4. Toca **Commit changes**. Vercel actualiza la web solo en uno o dos minutos.
+5. En el celular, cierra la pestaña y vuelve a abrir el link para ver los cambios.
+
 ## 4. Conectar el dominio roo.com.pe (cuando lo compres en punto.pe)
 
 1. En Vercel, abre el proyecto, entra a **Settings** y luego a **Domains**.

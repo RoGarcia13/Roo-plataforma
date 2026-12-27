@@ -14,7 +14,7 @@
 <link rel="stylesheet" href="ruka-v2.css">
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="RUKA"><select id="introLang" class="lang intro-lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select><div class="intro-word">ruka<i>.</i></div><div class="intro-acts"><button class="btn main" data-gate="login" data-t="gateIn"></button><button class="btn line" data-gate="account" data-t="gateNew"></button><button class="link" data-gate="guest" data-t="gateGuest"></button></div></div>
+<div id="intro" role="dialog" aria-label="RUKA"><button type="button" id="introLangBtn" class="intro-langbtn" aria-label="Cambiar idioma / Change language">EN</button><select id="introLang" class="lang intro-lang" hidden aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select><div class="intro-word">ruka<i>.</i></div><div class="intro-acts"><button class="btn main" data-gate="login" data-t="gateIn"></button><button class="btn line" data-gate="account" data-t="gateNew"></button><button class="link" data-gate="guest" data-t="gateGuest"></button></div></div>
 <header id="hdr">
   <div class="wrap bar">
     <a class="logo" href="#ruka" aria-label="RUKA">ruka<i>.</i></a>
@@ -35,13 +35,6 @@
 <aside id="side" class="side" aria-hidden="true">
   <div class="side-head"><b data-t="menu.title"></b><button class="icon-btn" id="sideClose" data-t-aria="close">×</button></div>
   <div class="side-list">
-    <button data-act="account"><span>☺</span><div><b data-t="menu.account"></b><small data-t="menu.accountS"></small></div></button>
-    <button data-act="wifi"><span>⌁</span><div><b data-t="menu.wifi"></b><small data-t="menu.wifiS"></small></div></button>
-    <button data-act="install"><span>⇩</span><div><b data-t="menu.install"></b><small data-t="menu.installS"></small></div></button>
-    <button data-act="staff"><span>◆</span><div><b data-t="menu.staff"></b><small data-t="menu.staffS"></small></div></button>
-    <button data-act="theme"><span>☾</span><div><b data-t="menu.theme"></b><small data-t="menu.themeS"></small></div></button>
-    <button type="button" id="introBack"><span>↺</span><div><b></b><small></small></div></button>
-    <a class="side-staff" href="#equipo">Solo personal · ingreso del equipo</a>
     <button data-act="plat"><span>▣</span><div><b data-t="menu.plat"></b><small data-t="menu.platS"></small></div></button>
     <label class="side-skin"><b data-t="menu.skin"></b><select id="skinSel" hidden><option value="plomo">Verde plomo</option><option value="vino">Vino otoñal</option><option value="rosa">Rosa y crema</option><option value="mostaza">Mostaza</option><option value="verano">Verano y agua</option><option value="invierno">Invierno</option></select><div class="seg skin-seg" role="group" data-t-aria="menu.skin"><button type="button" data-skin="plomo">Verde plomo</button><button type="button" data-skin="vino">Vino otoñal</button><button type="button" data-skin="rosa">Rosa y crema</button><button type="button" data-skin="mostaza">Mostaza</button><button type="button" data-skin="verano">Verano y agua</button><button type="button" data-skin="invierno">Invierno</button></div></label>
   </div>
@@ -64,12 +57,10 @@
 <script>
 (()=>{const sel=document.getElementById('lang'),btns=document.querySelectorAll('.lang-seg button');const sync=()=>btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===sel.value)));btns.forEach(b=>b.addEventListener('click',()=>{if(sel.value===b.dataset.lang)return;sel.value=b.dataset.lang;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}));sel.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 (()=>{const sel=document.getElementById('skinSel'),btns=document.querySelectorAll('.skin-seg button'),root=document.documentElement;const cur=()=>root.dataset.skin||sel.value||'plomo';const sync=()=>{const c=cur();btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===c)))};btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();sel.value=b.dataset.skin;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}));sel.addEventListener('change',sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-skin']});sync();setTimeout(sync,300)})();
-(()=>{const sel=document.getElementById('lang'),b=document.getElementById('introBack');const txt=()=>{const en=sel.value==='en';b.querySelector('b').textContent=en?'Business entry':'Entrada para negocios';b.querySelector('small').textContent=en?'Staff sign-in or a business account':'Ingreso del equipo o cuenta de negocio'};b.addEventListener('click',()=>{document.getElementById('sideClose').click();try{sessionStorage.removeItem('ruka-intro')}catch{}location.hash='ingresar'});sel.addEventListener('change',txt);txt();setTimeout(txt,300)})();
 (()=>{const b=document.getElementById('waFab'),sel=document.getElementById('lang');const sync=()=>{b.hidden=/^#(equipo|ingresar|ruka)/.test(location.hash)||location.hash===''};addEventListener('hashchange',sync);sync();})();
 (()=>{const a=document.getElementById('introLang'),m=document.getElementById('lang');const sync=()=>{a.value=m.value};a.addEventListener('change',()=>{if(m.value===a.value)return;m.value=a.value;m.dispatchEvent(new Event('change',{bubbles:true}))});m.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 (()=>{const app=document.getElementById('app');const split=()=>{document.querySelectorAll('.home-in h1:not([data-split])').forEach(h=>{if(h.children.length)return;const t=h.textContent;h.dataset.split='1';h.setAttribute('aria-label',t);h.innerHTML=[...t].map(c=>'<span class="hl" aria-hidden="true"><span>'+(c===' '?'&nbsp;':c.replace(/[<>&]/g,''))+'</span></span>').join('')})};new MutationObserver(split).observe(app,{childList:true,subtree:true});split()})();
-document.querySelector('.side-staff')&&document.querySelector('.side-staff').addEventListener('click',()=>document.getElementById('sideClose').click());
-(()=>{const b=document.getElementById('langBtn'),m=document.getElementById('lang');const sync=()=>{b.textContent=m.value==='en'?'EN':'ES'};b.addEventListener('click',()=>{m.value=m.value==='en'?'es':'en';m.dispatchEvent(new Event('change',{bubbles:true}));sync()});m.addEventListener('change',sync);sync();setTimeout(sync,300)})();
+(()=>{const m=document.getElementById('lang'),bs=[document.getElementById('langBtn'),document.getElementById('introLangBtn')].filter(Boolean);const other=()=>m.value==='en'?'es':'en';const sync=()=>bs.forEach(b=>{b.textContent=other().toUpperCase();b.title=m.value==='en'?'Cambiar a español':'Switch to English'});const go=e=>{e.preventDefault();e.stopPropagation();const l=other();if(window.RukaApp&&RukaApp.setLang)RukaApp.setLang(l);else{m.value=l;m.dispatchEvent(new Event('change',{bubbles:true}))}sync()};bs.forEach(b=>b.addEventListener('click',go));m.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 </script>
 </body>
 </html>

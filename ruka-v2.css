@@ -531,3 +531,27 @@ body.in-staff #hdr .pub-nav{display:none!important}
 #waFab,#roo{transition:transform .3s,opacity .3s,bottom .3s}
 body.fab-hide #waFab,body.fab-hide #roo:not(.on){transform:translateX(140%);opacity:0;pointer-events:none}
 #app{padding-bottom:90px}
+/* Ronda 2 (27 dic, tarde) */
+/* enlaces de arriba: nunca en el celular, aunque cambie el orden de los estilos */
+@media(max-width:820px){.pub-nav,#pubnav{display:none!important}}
+/* Ubícanos con mapa al lado */
+.sedes-lay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:14px;align-items:start}
+.sede-map{display:grid;gap:6px}.sede-map iframe{width:100%;aspect-ratio:4/3;border:0;border-radius:20px;background:var(--surface2)}
+.sede-map small{color:var(--muted);font-size:12px}
+.pub-sedes{grid-template-columns:1fr}
+.pub-sedes article{cursor:pointer}.pub-sedes article.on{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)}
+@media(max-width:760px){.sedes-lay{grid-template-columns:1fr}.sede-map iframe{aspect-ratio:1/1}}
+/* WhatsApp: botón más chico, ícono más grande */
+#waFab{width:56px!important;height:56px!important;padding:0!important;justify-content:center!important;border-radius:50%!important}
+#waFab span{display:none!important}
+#waFab svg{width:34px!important;height:34px!important}
+@media(max-width:600px){#waFab{width:50px!important;height:50px!important}#waFab svg{width:30px!important;height:30px!important}}
+/* Hecho con Roo: lleva a Roo para negocios */
+.home-roo{color:inherit;text-decoration:none;opacity:.9}.home-roo b{text-decoration:underline;text-underline-offset:2px}
+.app-ver{display:block;margin:auto 16px 14px;color:var(--muted);font-size:11.5px}
+/* Roo: las letras se mueven como una ola al entrar y al tocar o pasar el cursor */
+#intro .intro-word{cursor:default;user-select:none;-webkit-tap-highlight-color:transparent}
+#intro .intro-word .wv{display:inline-block;will-change:transform}
+#intro .intro-word.wave .wv{animation:rooWave 1.1s cubic-bezier(.3,.6,.3,1) calc(var(--i)*.11s) 1 both}
+@keyframes rooWave{0%{transform:translateY(0)}25%{transform:translateY(-.16em) rotate(-3deg)}50%{transform:translateY(.05em) rotate(2deg)}75%{transform:translateY(-.04em)}100%{transform:translateY(0)}}
+@media(prefers-reduced-motion:reduce){#intro .intro-word.wave .wv{animation:none}}

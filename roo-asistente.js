@@ -33,17 +33,20 @@
  const L=()=>C[en()?'en':'es'];
  const box=document.createElement('div');box.id='roo';box.innerHTML=`<button type="button" id="rooFab" aria-expanded="false" aria-controls="rooPanel"><canvas width="46" height="46" data-ruka-avatar data-pose="waving" data-skin="1" data-hair="1" data-hairstyle="long" data-outfit="15" data-yaw="-10" aria-hidden="true"></canvas><b>Roo</b></button><button type="button" id="rooMin" aria-label="Achicar a Roo">–</button><section id="rooPanel" hidden aria-live="polite"><header><canvas width="56" height="70" data-ruka-avatar data-pose="waving" data-skin="1" data-hair="1" data-hairstyle="long" data-outfit="15" data-yaw="-10" aria-hidden="true"></canvas><div><b id="rooH"></b><small id="rooS"></small></div><button type="button" id="rooX" aria-label="Cerrar">×</button></header><div id="rooBody"></div></section>`;
  document.body.appendChild(box);
+ const clampRoo=()=>{const b=parseFloat(box.style.bottom);if(b&&(b>innerHeight-150||b<8)){box.style.bottom=Math.max(12,Math.min(innerHeight-150,84))+'px'}};addEventListener('resize',clampRoo);setTimeout(clampRoo,50);
  /* Roo se puede mover hacia arriba o abajo, achicar y cerrar siempre */
- try{const y=+localStorage.getItem('roo-bottom');if(y)box.style.bottom=y+'px';if(localStorage.getItem('roo-min')==='1')box.classList.add('min')}catch{}
+ const side=v=>{box.classList.toggle('left',v==='l');box.style.left='';box.style.right=''};
+ try{const y=+localStorage.getItem('roo-bottom');if(y)box.style.bottom=y+'px';side(localStorage.getItem('roo-side')||'r');if(localStorage.getItem('roo-min')==='1')box.classList.add('min')}catch{}
  const fab=$('#rooFab'),panel=$('#rooPanel'),body=$('#rooBody');
  const open=v=>{panel.hidden=!v;fab.setAttribute('aria-expanded',String(v));box.classList.toggle('on',v)};
  function renderClient(msg){const l=L();$('#rooH').textContent=l.hi;$('#rooS').textContent=l.sub;body.innerHTML=(msg?`<p class="roo-msg">${msg}</p>`:'')+`<div class="roo-q">${l.q.map(([k,v])=>`<button type="button" data-roo="${k}">${v}</button>`).join('')}</div>`}
  function renderGuide(){const l=L(),u=me(),st=u?(l.steps[u.role]||l.steps.mozo):l.none;$('#rooH').textContent=l.gH;$('#rooS').textContent=l.gSub;body.innerHTML=`<ol class="roo-steps">${st.map(s=>`<li>${s}</li>`).join('')}</ol><button type="button" class="btn main small" id="rooGot">${l.got}</button>`}
  const render=()=>{$('#rooX').setAttribute('aria-label',L().close);staffMode()?renderGuide():renderClient()};
  let drag=null,dragged=false;
- fab.addEventListener('pointerdown',e=>{drag={y:e.clientY,b:parseFloat(getComputedStyle(box).bottom)||84};dragged=false});
- addEventListener('pointermove',e=>{if(!drag)return;const dy=drag.y-e.clientY;if(Math.abs(dy)>8)dragged=true;if(dragged){const nb=Math.max(12,Math.min(innerHeight-140,drag.b+dy));box.style.bottom=nb+'px';e.preventDefault()}},{passive:false});
- addEventListener('pointerup',()=>{if(drag&&dragged){try{localStorage.setItem('roo-bottom',parseInt(box.style.bottom))}catch{}}drag=null});
+ fab.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,b:parseFloat(getComputedStyle(box).bottom)||84};dragged=false;try{fab.setPointerCapture(e.pointerId)}catch{}});
+ addEventListener('pointermove',e=>{if(!drag)return;const dx=e.clientX-drag.x,dy=drag.y-e.clientY;if(Math.hypot(dx,dy)>8&&!dragged){dragged=true;box.classList.add('dragging')}if(dragged){const nb=Math.max(12,Math.min(innerHeight-140,drag.b+dy));box.style.bottom=nb+'px';box.style.right='auto';box.style.left=Math.max(4,Math.min(innerWidth-56,e.clientX-26))+'px';e.preventDefault()}},{passive:false});
+ const drop=e=>{if(drag&&dragged){const sd=(e&&e.clientX!=null?e.clientX:innerWidth)<innerWidth/2?'l':'r';box.classList.remove('dragging');side(sd);try{localStorage.setItem('roo-bottom',parseInt(box.style.bottom));localStorage.setItem('roo-side',sd)}catch{}}drag=null};
+ addEventListener('pointerup',drop);addEventListener('pointercancel',drop);
  fab.addEventListener('click',e=>{if(dragged){dragged=false;e.preventDefault();return}if(box.classList.contains('min')){box.classList.remove('min');try{localStorage.setItem('roo-min','0')}catch{}return}const v=panel.hidden;render();open(v)});
  $('#rooMin').addEventListener('click',e=>{e.stopPropagation();open(false);box.classList.add('min');try{localStorage.setItem('roo-min','1')}catch{}});
  document.addEventListener('pointerdown',e=>{if(!panel.hidden&&!box.contains(e.target))open(false)});

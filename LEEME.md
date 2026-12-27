@@ -40,7 +40,7 @@ Cada vez que subas archivos nuevos al repositorio, Vercel actualiza la web solo.
 2. En GitHub, abre tu repositorio y toca **Add file** y luego **Upload files**.
 3. Arrastra todo el contenido de la carpeta nueva. GitHub reemplaza los archivos que tienen el mismo nombre.
 4. Toca **Commit changes**. Vercel actualiza la web solo en uno o dos minutos.
-5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 4".
+5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 5".
 
 ## 4. Conectar el dominio roo.com.pe (cuando lo compres en punto.pe)
 
@@ -49,6 +49,10 @@ Cada vez que subas archivos nuevos al repositorio, Vercel actualiza la web solo.
 3. En punto.pe, en la administración de tu dominio, busca **DNS** o **Zona DNS** y copia exactamente esos datos.
 4. Espera a que Vercel marque el dominio como **Valid**. Puede tardar desde minutos hasta unas horas.
 5. Para RUKA puedes agregar también `ruka.roo.com.pe` en el mismo lugar.
+
+## Entrar al sistema (equipo)
+
+En **Ingresar** escribes tu usuario y tu PIN. La primera vez creas tu propia contraseña; después entras con usuario y contraseña. Cuentas de prueba: gerencia@ruka (PIN 1111), administracion@ruka (2222), mozo.1@ruka (3333), barista.1@ruka (4444), cocina.1@ruka (5555), caja.1@ruka (6666). Gerencia crea más personas, cambia usuario y PIN, y reinicia contraseñas en **Avatares y equipo → Cuentas del equipo**.
 
 ## Sedes
 

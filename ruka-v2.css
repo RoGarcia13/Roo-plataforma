@@ -555,3 +555,78 @@ body.fab-hide #waFab,body.fab-hide #roo:not(.on){transform:translateX(140%);opac
 #intro .intro-word.wave .wv{animation:rooWave 1.1s cubic-bezier(.3,.6,.3,1) calc(var(--i)*.11s) 1 both}
 @keyframes rooWave{0%{transform:translateY(0)}25%{transform:translateY(-.16em) rotate(-3deg)}50%{transform:translateY(.05em) rotate(2deg)}75%{transform:translateY(-.04em)}100%{transform:translateY(0)}}
 @media(prefers-reduced-motion:reduce){#intro .intro-word.wave .wv{animation:none}}
+/* Roo se arrastra a cualquier lado y se pega al borde izquierdo o derecho */
+#roo.left{left:12px;right:auto;align-items:flex-start}
+#roo.left #rooMin{right:auto;left:-4px}
+#roo.left.min{left:-22px}
+#roo.dragging{transition:none!important;opacity:.9}
+#roo{transition:left .25s,right .25s,bottom .25s,transform .3s,opacity .3s}
+body.fab-hide #roo.left:not(.on){transform:translateX(-140%)}
+@media(max-width:600px){#roo.on.left{left:0;right:0}}
+
+/* ===== Ronda 3 (27 dic noche) ===== */
+/* Roo nunca se esconde ni sale de la pantalla */
+body.fab-hide #roo,body.fab-hide #roo.left{transform:none!important;opacity:1!important;pointer-events:auto!important}
+/* menú lateral angosto: solo Roo y los colores en columna */
+.side{width:min(230px,80vw)}
+.side-list .side-roo{min-height:40px;padding:6px 12px;gap:8px;font-size:15px}
+.side-list .side-roo span{width:auto;font-size:16px}
+.side-skin .skin-seg{flex-direction:column!important;flex-wrap:nowrap!important;align-items:flex-start;gap:8px}
+/* quién entró, siempre arriba */
+.whobar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;background:var(--surface);border:1px solid var(--line);border-radius:18px;padding:6px 10px;margin:0 0 14px}
+.whobar canvas{width:40px;height:50px;flex:none;border-radius:12px;background:var(--surface2)}
+.whobar .wb-t{flex:1;min-width:120px;display:grid}.whobar .wb-t b{font-size:15px;line-height:1.2}.whobar .wb-t small{color:var(--muted);font-size:12.5px}
+.whobar .btn{min-height:34px;font-size:13px;padding:0 12px}
+/* menú del equipo: todas las pestañas a la vista */
+@media(min-width:861px){
+ .staff-nav{mask-image:none!important;gap:2px!important}
+ .staff-nav button{min-height:36px!important;padding:4px 10px!important;font-size:13.5px}
+ .staff-who canvas{width:52px!important;height:66px!important}
+}
+@media(max-width:860px){
+ .staff-side{position:static!important;border-radius:18px!important;margin:8px 8px 0;padding:8px!important;flex-direction:column!important}
+ .staff-nav{display:grid!important;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));overflow:visible!important;gap:6px!important}
+ .staff-nav button{min-width:0!important;min-height:52px!important;padding:4px!important;font-size:11.5px!important;border-radius:12px}
+ .staff-nav button em{display:block!important;white-space:normal;line-height:1.1}
+ .staff-main{padding-bottom:40px!important}
+ .navtog{display:none}
+}
+/* login privado */
+.pw-box{display:grid;gap:10px;grid-template-columns:1fr!important}
+.pw-box h3{margin:0;font:700 20px/1.2 Outfit,sans-serif}
+.lg-msg{color:var(--red,#b3261e);font-weight:600;font-size:13.5px;margin:0;min-height:1em}
+.demo-acc{margin-top:12px;font-size:13px}.demo-acc summary{cursor:pointer;color:var(--muted)}
+.demo-acc ul{margin:8px 0 0;padding-left:18px;display:grid;gap:4px}.demo-acc small{color:var(--muted)}
+/* cuentas del equipo (gerencia) */
+.acc-panel{margin:10px 0 14px}.acc-panel summary{cursor:pointer;font-weight:700;display:inline-flex;min-height:36px;align-items:center;padding:0 14px;border-radius:999px;background:var(--surface2);list-style:none}
+.acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px;margin-top:8px}
+.tk.acc{gap:6px;padding:10px 12px}.tk.acc label{font-size:11.5px;display:grid;gap:3px}.tk.acc input{min-height:32px;border-radius:8px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:13px}
+.tk.acc small{color:var(--muted);font-size:11.5px}.tk.acc .row{display:flex;gap:6px;flex-wrap:wrap}.tk.acc .btn{min-height:30px;font-size:12px;padding:0 10px}
+.add-staff form{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))!important}
+/* editar carta e insumos */
+.sq{position:relative}
+.sq-ed{position:absolute;top:6px;right:6px;width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#1f2622;font-size:14px;cursor:pointer;box-shadow:0 2px 6px rgba(0,0,0,.2)}
+.ed-form{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0;border:0;background:none}
+.ed-form .full{grid-column:1/-1}
+.ed-form label{display:grid;gap:4px;font-size:13px;font-weight:600}
+.ed-photo{grid-column:1/-1;display:flex;align-items:center;gap:12px}.ed-photo img{width:86px;height:86px;object-fit:cover;border-radius:16px;background:var(--surface2)}
+.rc-row{display:grid;grid-template-columns:minmax(0,1fr) 90px 36px;gap:6px;margin-top:6px}
+.rc-row select,.rc-row input{min-height:38px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:13.5px}
+.ed-form .row{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.ed-form{grid-template-columns:1fr}}
+/* horarios: verde si trabaja, otro color si descansa */
+.tm-grid td.on .tc{background:color-mix(in srgb,#3f9a5c 22%,var(--surface));border-color:color-mix(in srgb,#3f9a5c 45%,transparent)}
+.tm-grid td.on .tc b{color:color-mix(in srgb,#2f7a47 80%,var(--ink))}
+.tm-grid td.off .tc{background:color-mix(in srgb,#e0a63c 20%,var(--surface));border-color:color-mix(in srgb,#e0a63c 40%,transparent)}
+.tm-grid td.none .tc{background:var(--surface2);opacity:.7}
+.ck-w{display:flex;align-items:center;gap:6px;margin-top:4px;flex-wrap:wrap}.ck-w .btn{min-height:26px;font-size:11px;padding:0 8px}.ck-t{font-size:11px;color:var(--muted);font-weight:500}
+/* mapa en cada sede */
+.sede-mini{width:100%;aspect-ratio:16/10;border:0;border-radius:12px;background:var(--surface2)}
+.sede-mapform{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px}.sede-mapform input{min-height:34px;border-radius:10px;border:1px solid var(--line);background:var(--bg);padding:0 8px;font-size:12.5px;min-width:0}
+/* franja de RUKA: letras centradas y más pequeñas */
+.v3pub .marquee{display:flex!important;align-items:center;min-height:38px;padding:0!important;font-size:13.5px!important;line-height:1!important}
+.v3pub .marquee .mq-in{display:flex;align-items:center;gap:14px;line-height:1.2;padding:0}
+.v3pub .marquee .mq-in span,.v3pub .marquee .mq-in i{display:inline-flex;align-items:center;line-height:1.2;font-size:inherit;font-weight:600}
+.v3pub .marquee .mq-in i{font-size:8px;opacity:.7}
+@media(max-width:600px){.v3pub .marquee{min-height:34px;font-size:12px!important}}
+.home-rw{font-size:12px!important}

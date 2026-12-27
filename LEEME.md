@@ -40,7 +40,7 @@ Cada vez que subas archivos nuevos al repositorio, Vercel actualiza la web solo.
 2. En GitHub, abre tu repositorio y toca **Add file** y luego **Upload files**.
 3. Arrastra todo el contenido de la carpeta nueva. GitHub reemplaza los archivos que tienen el mismo nombre.
 4. Toca **Commit changes**. Vercel actualiza la web solo en uno o dos minutos.
-5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 6".
+5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 7".
 
 ## 4. Conectar el dominio roo.com.pe (cuando lo compres en punto.pe)
 
@@ -67,3 +67,8 @@ Como gerencia, abre **Avatares** (Equipo) y toca **＋ Añadir trabajador**. Pon
 - Es una demo: los pedidos, la caja y los turnos se guardan solo en el navegador de cada aparato. Todavía no hay una base de datos ni cuentas reales.
 - Los pagos (Niubiz, Yape/Plin, SUNAT) están simulados.
 - El botón de WhatsApp lleva al +51 980 598 517.
+
+
+## Versión 7
+- Nuevo archivo roo-demos.js: demo de Tienda Lucero (#tienda, equipo en #tienda-equipo) y de Sumaq, peluquería y barbería (#barberia, equipo en #barberia-equipo).
+- Cuentas de prueba: gerencia@lucero PIN 1111, caja@lucero PIN 2222, gerencia@sumaq PIN 1111, diego.mamani@sumaq PIN 2222, valeria.torres@sumaq PIN 3333.

@@ -40,7 +40,7 @@ Cada vez que subas archivos nuevos al repositorio, Vercel actualiza la web solo.
 2. En GitHub, abre tu repositorio y toca **Add file** y luego **Upload files**.
 3. Arrastra todo el contenido de la carpeta nueva. GitHub reemplaza los archivos que tienen el mismo nombre.
 4. Toca **Commit changes**. Vercel actualiza la web solo en uno o dos minutos.
-5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 7".
+5. En el celular, cierra la pestaña y vuelve a abrir el link. Para saber si ya cargó la versión nueva, abre el menú (las tres rayas): abajo dice la versión, por ejemplo "Versión del 27 dic · 8".
 
 ## 4. Conectar el dominio roo.com.pe (cuando lo compres en punto.pe)
 
@@ -72,3 +72,9 @@ Como gerencia, abre **Avatares** (Equipo) y toca **＋ Añadir trabajador**. Pon
 ## Versión 7
 - Nuevo archivo roo-demos.js: demo de Tienda Lucero (#tienda, equipo en #tienda-equipo) y de Sumaq, peluquería y barbería (#barberia, equipo en #barberia-equipo).
 - Cuentas de prueba: gerencia@lucero PIN 1111, caja@lucero PIN 2222, gerencia@sumaq PIN 1111, diego.mamani@sumaq PIN 2222, valeria.torres@sumaq PIN 3333.
+
+## Versión 8
+- La página empieza en Roo. "Ingresar" abre la entrada de Roo: cada persona entra con su correo de trabajo (nombre@empresa.com.pe) y Roo la lleva a su empresa.
+- Nueva demo: Hotel Kuntur (#hotel, equipo en #hotel-equipo). Cuentas: gerencia@kuntur.com.pe PIN 1111, recepcion@kuntur.com.pe PIN 2222.
+- Las cuentas de prueba ahora terminan en .com.pe: gerencia@ruka.com.pe, gerencia@lucero.com.pe, gerencia@sumaq.com.pe (PIN 1111). Lo escrito sin .com.pe también entra.
+- Equipo interno de Roo (#roo-admin): admin@roo.com.pe PIN 0000. Desde ahí se crean empresas nuevas con su cuenta de gerencia.

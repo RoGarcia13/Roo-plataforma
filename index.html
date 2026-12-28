@@ -4,24 +4,25 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#56655b">
-<title>Roo · RUKA café (versión 2)</title>
-<meta name="description" content="RUKA café, Arequipa: carta, reservas, agenda y WhatsApp. Hecho con Roo.">
+<title>Roo · tu plataforma de negocio</title>
+<meta name="description" content="Roo, tu plataforma de negocio: web y sistema para restaurantes, tiendas, peluquerías y hoteles.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<script src="storage-shim.js?v=20261227g"></script>
-<link rel="stylesheet" href="ruka.css?v=20261227g">
-<link rel="stylesheet" href="ruka-v2.css?v=20261227g">
+<script src="storage-shim.js?v=20261227h"></script>
+<link rel="stylesheet" href="ruka.css?v=20261227h">
+<link rel="stylesheet" href="ruka-v2.css?v=20261227h">
 </head>
 <body>
-<div id="intro" role="dialog" aria-label="RUKA"><button type="button" id="introLangBtn" class="intro-langbtn" aria-label="Cambiar idioma / Change language">EN</button><select id="introLang" class="lang intro-lang" hidden aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select><div class="intro-word">ruka<i>.</i></div><div class="intro-acts"><button class="btn main" data-gate="login" data-t="gateIn"></button><button class="btn line" data-gate="account" data-t="gateNew"></button><button class="link" data-gate="guest" data-t="gateGuest"></button></div></div>
+<div id="intro" role="dialog" aria-label="Roo"><button type="button" id="introLangBtn" class="intro-langbtn" aria-label="Cambiar idioma / Change language">EN</button><select id="introLang" class="lang intro-lang" hidden aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select><div class="intro-word">roo<i>.</i></div><div class="intro-acts"><button class="btn main" data-gate="login" data-t="gateIn"></button><button class="btn line" data-gate="account" data-t="gateNew"></button><button class="link" data-gate="guest" data-t="gateGuest"></button></div></div>
 <header id="hdr">
   <div class="wrap bar">
-    <a class="logo" href="#ruka" aria-label="RUKA">ruka<i>.</i></a>
+    <a class="logo roo" href="#plataforma" aria-label="Roo">roo<i>.</i></a>
     <nav class="pub-nav" id="pubnav" aria-label="Main">
       <a href="#carta" data-t="nav.menu"></a>
       <a href="#agenda" data-t="nav.agenda"></a>
       <a href="#visita" data-t="nav.visit"></a>
     </nav>
+    <a class="hdr-in" href="#ingresar" data-t="nav.login"></a>
     <select id="lang" class="lang" aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select>
     
     <button class="icon-btn" id="installBtn" data-act="install" aria-label="Instalar app" title="Instalar app"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg></button>
@@ -37,7 +38,7 @@
     <button data-act="plat" class="side-roo"><span>▣</span><b data-t="menu.plat"></b></button>
     <label class="side-skin"><b data-t="menu.skin"></b><select id="skinSel" hidden><option value="plomo">Verde plomo</option><option value="vino">Vino otoñal</option><option value="rosa">Rosa y crema</option><option value="mostaza">Mostaza</option><option value="verano">Verano y agua</option><option value="invierno">Invierno</option></select><div class="seg skin-seg" role="group" data-t-aria="menu.skin"><button type="button" data-skin="plomo">Verde plomo</button><button type="button" data-skin="vino">Vino otoñal</button><button type="button" data-skin="rosa">Rosa y crema</button><button type="button" data-skin="mostaza">Mostaza</button><button type="button" data-skin="verano">Verano y agua</button><button type="button" data-skin="invierno">Invierno</button></div></label>
   </div>
-  <small class="app-ver">Versión del 27 dic · 7</small>
+  <small class="app-ver">Versión del 27 dic · 8</small>
 </aside>
 <div id="scrim"></div>
 
@@ -46,15 +47,15 @@
 <dialog id="dlg"><div id="dlgIn"></div></dialog>
 <div id="cartbar" role="status" aria-live="polite"></div>
 <div id="toast" role="status" aria-live="polite"></div>
-<a id="waFab" href="https://wa.me/51980598517" target="_blank" rel="noopener" aria-label="WhatsApp +51 980 598 517"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Zm5.8-7.9c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.4Z"/></svg><span>WhatsApp</span></a>
+<a id="waFab" href="https://wa.me/51980598517" target="_blank" rel="noopener" aria-label="WhatsApp +51 980 598 517"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Z"/><path fill="#fff" transform="translate(31.6 0) scale(-1 1)" d="M21.8 18.5c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.4Z"/></svg><span>WhatsApp</span></a>
 
 
-<script src="data.js?v=20261227g"></script>
-<script src="qrcode.js?v=20261227g"></script>
-<script src="avatar3d.js?v=20261227g"></script>
-<script src="roo-demos.js?v=20261227g"></script>
-<script src="ruka.js?v=20261227g"></script>
-<script src="roo-asistente.js?v=20261227g"></script>
+<script src="data.js?v=20261227h"></script>
+<script src="qrcode.js?v=20261227h"></script>
+<script src="avatar3d.js?v=20261227h"></script>
+<script src="roo-demos.js?v=20261227h"></script>
+<script src="ruka.js?v=20261227h"></script>
+<script src="roo-asistente.js?v=20261227h"></script>
 <script>
 (()=>{const sel=document.getElementById('lang'),btns=document.querySelectorAll('.lang-seg button');const sync=()=>btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===sel.value)));btns.forEach(b=>b.addEventListener('click',()=>{if(sel.value===b.dataset.lang)return;sel.value=b.dataset.lang;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}));sel.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 (()=>{const sel=document.getElementById('skinSel'),btns=document.querySelectorAll('.skin-seg button'),root=document.documentElement;const cur=()=>root.dataset.skin||sel.value||'plomo';const sync=()=>{const c=cur();btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===c)))};btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();sel.value=b.dataset.skin;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}));sel.addEventListener('change',sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-skin']});sync();setTimeout(sync,300)})();

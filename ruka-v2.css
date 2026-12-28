@@ -887,3 +887,27 @@ body.roo-brand .hdr-in{display:inline-flex}
  .rd-form.hs{grid-template-columns:1fr 1fr}
  .rd-top{gap:8px}.rd-back{padding:0 10px;font-size:14px}.rd-topnav a{padding:7px 10px}
 }
+/* ===== Versión 9 ===== */
+/* idioma: se ven los dos y el que está puesto va marcado */
+.lang2{display:inline-flex!important;align-items:center;justify-content:center;gap:2px;width:auto!important;min-width:0!important;padding:3px!important;border-radius:999px!important}
+.lang2 .lg{display:grid;place-items:center;min-width:30px;height:30px;padding:0 6px;border-radius:999px;font:700 12.5px/1 Outfit,sans-serif;opacity:.6}
+.lang2 .lg.on{opacity:1;background:var(--accent);color:var(--accent-ink)}
+.intro-langbtn.lang2 .lg.on,.home-lang.lang2 .lg.on{background:#f4f1e7;color:#231515}
+/* nada asomado por la derecha: el menú lateral cerrado se oculta del todo y Roo achicado queda entero en la pantalla */
+.side:not(.open){visibility:hidden;transition:transform .4s cubic-bezier(.2,.8,.2,1),visibility 0s .4s}
+.side.open{visibility:visible;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+#roo.min{right:6px!important}#roo.left.min{left:6px!important;right:auto!important}
+html,body{overflow-x:hidden}
+@supports (overflow:clip){html,body{overflow-x:clip}}
+/* Equipo y avatares en el celular: cada cosa en su fila, sin nada encima, y la página baja normal */
+@media(max-width:860px){
+ .avatar-edit.v3{display:flex!important;flex-direction:column;align-items:stretch;gap:14px}
+ .av-stage{position:relative!important;top:auto!important;z-index:auto;display:flex!important;flex-direction:column;align-items:center;gap:10px;width:100%;min-width:0}
+ .av-stage canvas#avBig{width:min(52vw,200px)!important;height:auto!important;aspect-ratio:4/5}
+ .av-stage .filters{position:static!important;display:flex!important;flex-wrap:nowrap!important;overflow-x:auto;overflow-y:hidden;gap:6px;width:100%;padding:2px 2px 6px;justify-content:flex-start;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .av-stage .filters::-webkit-scrollbar{display:none}
+ .av-stage .filters button{flex:0 0 auto;min-height:38px;padding:0 14px;font-size:14px}
+ #avForm{position:relative;z-index:0;width:100%;box-sizing:border-box}
+ .av-tiles{grid-template-columns:repeat(auto-fill,minmax(84px,1fr))!important}
+ .avatar-edit canvas,.team-grid canvas,.av-tile canvas{touch-action:pan-y}
+}

@@ -8,9 +8,9 @@
 <meta name="description" content="Roo, tu plataforma de negocio: web y sistema para restaurantes, tiendas, peluquerías y hoteles.">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
-<script src="storage-shim.js?v=20261227h"></script>
-<link rel="stylesheet" href="ruka.css?v=20261227h">
-<link rel="stylesheet" href="ruka-v2.css?v=20261227h">
+<script src="storage-shim.js?v=20261228a"></script>
+<link rel="stylesheet" href="ruka.css?v=20261228a">
+<link rel="stylesheet" href="ruka-v2.css?v=20261228a">
 </head>
 <body>
 <div id="intro" role="dialog" aria-label="Roo"><button type="button" id="introLangBtn" class="intro-langbtn" aria-label="Cambiar idioma / Change language">EN</button><select id="introLang" class="lang intro-lang" hidden aria-label="Idioma / Language"><option value="es">Español</option><option value="en">English</option></select><div class="intro-word">roo<i>.</i></div><div class="intro-acts"><button class="btn main" data-gate="login" data-t="gateIn"></button><button class="btn line" data-gate="account" data-t="gateNew"></button><button class="link" data-gate="guest" data-t="gateGuest"></button></div></div>
@@ -38,7 +38,7 @@
     <button data-act="plat" class="side-roo"><span>▣</span><b data-t="menu.plat"></b></button>
     <label class="side-skin"><b data-t="menu.skin"></b><select id="skinSel" hidden><option value="plomo">Verde plomo</option><option value="vino">Vino otoñal</option><option value="rosa">Rosa y crema</option><option value="mostaza">Mostaza</option><option value="verano">Verano y agua</option><option value="invierno">Invierno</option></select><div class="seg skin-seg" role="group" data-t-aria="menu.skin"><button type="button" data-skin="plomo">Verde plomo</button><button type="button" data-skin="vino">Vino otoñal</button><button type="button" data-skin="rosa">Rosa y crema</button><button type="button" data-skin="mostaza">Mostaza</button><button type="button" data-skin="verano">Verano y agua</button><button type="button" data-skin="invierno">Invierno</button></div></label>
   </div>
-  <small class="app-ver">Versión del 27 dic · 8</small>
+  <small class="app-ver">Versión del 28 dic · 9</small>
 </aside>
 <div id="scrim"></div>
 
@@ -50,19 +50,19 @@
 <a id="waFab" href="https://wa.me/51980598517" target="_blank" rel="noopener" aria-label="WhatsApp +51 980 598 517"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><path fill="#fff" d="M16 3.2A12.7 12.7 0 0 0 5.1 22.4L3.3 28.8l6.6-1.7A12.7 12.7 0 1 0 16 3.2Zm0 23.2c-1.9 0-3.8-.5-5.4-1.5l-.4-.2-3.9 1 1-3.8-.3-.4A10.5 10.5 0 1 1 16 26.4Z"/><path fill="#fff" transform="translate(31.6 0) scale(-1 1)" d="M21.8 18.5c-.3-.2-1.9-.9-2.2-1-.3-.1-.5-.2-.7.2l-1 1.2c-.2.2-.4.2-.7.1a8.6 8.6 0 0 1-4.3-3.7c-.3-.6.3-.5.9-1.7.1-.2 0-.4 0-.5l-1-2.4c-.3-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.2.2 2.1 3.2 5.1 4.5 1.9.8 2.6.9 3.6.7.6-.1 1.9-.8 2.1-1.5.3-.7.3-1.4.2-1.5l-.6-.4Z"/></svg><span>WhatsApp</span></a>
 
 
-<script src="data.js?v=20261227h"></script>
-<script src="qrcode.js?v=20261227h"></script>
-<script src="avatar3d.js?v=20261227h"></script>
-<script src="roo-demos.js?v=20261227h"></script>
-<script src="ruka.js?v=20261227h"></script>
-<script src="roo-asistente.js?v=20261227h"></script>
+<script src="data.js?v=20261228a"></script>
+<script src="qrcode.js?v=20261228a"></script>
+<script src="avatar3d.js?v=20261228a"></script>
+<script src="roo-demos.js?v=20261228a"></script>
+<script src="ruka.js?v=20261228a"></script>
+<script src="roo-asistente.js?v=20261228a"></script>
 <script>
 (()=>{const sel=document.getElementById('lang'),btns=document.querySelectorAll('.lang-seg button');const sync=()=>btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.lang===sel.value)));btns.forEach(b=>b.addEventListener('click',()=>{if(sel.value===b.dataset.lang)return;sel.value=b.dataset.lang;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}));sel.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 (()=>{const sel=document.getElementById('skinSel'),btns=document.querySelectorAll('.skin-seg button'),root=document.documentElement;const cur=()=>root.dataset.skin||sel.value||'plomo';const sync=()=>{const c=cur();btns.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.skin===c)))};btns.forEach(b=>b.addEventListener('click',e=>{e.preventDefault();sel.value=b.dataset.skin;sel.dispatchEvent(new Event('change',{bubbles:true}));sync()}));sel.addEventListener('change',sync);new MutationObserver(sync).observe(root,{attributes:true,attributeFilter:['data-skin']});sync();setTimeout(sync,300)})();
 (()=>{const b=document.getElementById('waFab'),sel=document.getElementById('lang');const sync=()=>{b.hidden=/^#(equipo|ingresar|ruka)/.test(location.hash)||/-equipo$/.test(location.hash)||location.hash===''};addEventListener('hashchange',sync);sync();})();
 (()=>{const a=document.getElementById('introLang'),m=document.getElementById('lang');const sync=()=>{a.value=m.value};a.addEventListener('change',()=>{if(m.value===a.value)return;m.value=a.value;m.dispatchEvent(new Event('change',{bubbles:true}))});m.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 (()=>{const app=document.getElementById('app');const split=()=>{document.querySelectorAll('.home-in h1:not([data-split])').forEach(h=>{if(h.children.length)return;const t=h.textContent;h.dataset.split='1';h.setAttribute('aria-label',t);h.innerHTML=[...t].map(c=>'<span class="hl" aria-hidden="true"><span>'+(c===' '?'&nbsp;':c.replace(/[<>&]/g,''))+'</span></span>').join('')})};new MutationObserver(split).observe(app,{childList:true,subtree:true});split()})();
-(()=>{const m=document.getElementById('lang'),bs=[document.getElementById('langBtn'),document.getElementById('introLangBtn')].filter(Boolean);const other=()=>m.value==='en'?'es':'en';const sync=()=>bs.forEach(b=>{b.textContent=other().toUpperCase();b.title=m.value==='en'?'Cambiar a español':'Switch to English'});const go=e=>{e.preventDefault();e.stopPropagation();const l=other();if(window.RukaApp&&RukaApp.setLang)RukaApp.setLang(l);else{m.value=l;m.dispatchEvent(new Event('change',{bubbles:true}))}sync()};bs.forEach(b=>b.addEventListener('click',go));m.addEventListener('change',sync);sync();setTimeout(sync,300)})();
+(()=>{const m=document.getElementById('lang'),bs=[document.getElementById('langBtn'),document.getElementById('introLangBtn')].filter(Boolean);const other=()=>m.value==='en'?'es':'en';const sync=()=>bs.forEach(b=>{b.innerHTML='<span class="lg '+(m.value==='es'?'on':'')+'">ES</span><span class="lg '+(m.value==='en'?'on':'')+'">EN</span>';b.classList.add('lang2');b.title=m.value==='en'?'Cambiar a español':'Switch to English'});const go=e=>{e.preventDefault();e.stopPropagation();const l=other();if(window.RukaApp&&RukaApp.setLang)RukaApp.setLang(l);else{m.value=l;m.dispatchEvent(new Event('change',{bubbles:true}))}sync()};bs.forEach(b=>b.addEventListener('click',go));m.addEventListener('change',sync);sync();setTimeout(sync,300)})();
 </script>
 </body>
 </html>

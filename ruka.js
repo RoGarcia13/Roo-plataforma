@@ -686,7 +686,7 @@ function homeView(){const en=S.lang==='en';
   ['#sedes','⌖',en?'Find us':'Ubícanos','Arequipa','']];
  const pr=promoList().filter(p=>p.on);if(pr.length)b.splice(1,0,['#promos','✦',en?'Deals':'Promociones',pr.map(p=>'−'+p.pct+'% '+p.title).join(' · '),'promo']);
  return `<section class="home-scr"><div class="home-bg" aria-hidden="true"></div>
- <div class="home-top"><button class="home-lang" data-hlang>${en?'ES':'EN'}</button></div>
+ <div class="home-top"><button class="home-lang lang2" data-hlang aria-label="${en?'Cambiar a español':'Switch to English'}"><span class="lg ${en?'':'on'}">ES</span><span class="lg ${en?'on':''}">EN</span></button></div>
  <div class="home-in"><p class="home-k">${esc(en?'Cultural café · Arequipa':'Café cultural · Arequipa')}</p><h1>RUKA</h1><p class="home-p">${esc(en?'Coffee, food and culture in one place.':'Café, comida y cultura en un solo lugar.')}</p>
  <nav class="home-btns" aria-label="${esc(en?'Options':'Opciones')}">${b.map(([h,ic,l,d,c])=>`<a href="${h}" class="${c}" ${h.startsWith('http')?'target="_blank" rel="noopener"':''}><span class="hi" aria-hidden="true">${ic}</span><span><b>${esc(l)}</b><small>${esc(d)}</small></span></a>`).join('')}</nav>
  ${acctBox('home')}
